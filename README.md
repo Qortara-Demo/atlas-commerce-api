@@ -23,4 +23,4 @@ API: http://127.0.0.1:4100. Endpoints: GET /health, GET /v1/products, POST /v1/q
 - [Governance](GOVERNANCE.md), [security](SECURITY.md) and [repository preparation](docs/governance-preparation.md).
 - Companion: [atlas-storefront](https://github.com/Qortara-Demo/atlas-storefront).
 
-Changes must keep the README, architectural owners, ADRs, tests and applicable issue records consistent. Existing public standard-runner CI runs application tests; native Qortara checks and owner policy acceptance remain outstanding ([#1](https://github.com/Qortara-Demo/atlas-commerce-api/issues/1)). Public visibility is not a license grant or permission to expose sensitive evidence.
+Changes must keep the README, architectural owners, ADRs, tests and applicable issue records consistent. Existing public standard-runner CI runs application tests; full Qortara qualification and acceptance of the proposed governance procedures remain outstanding ([#1](https://github.com/Qortara-Demo/atlas-commerce-api/issues/1)). Public visibility is not a license grant or permission to expose sensitive evidence.
