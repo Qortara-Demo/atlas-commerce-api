@@ -7,7 +7,7 @@ export function createApi() {
     if(req.method==='GET' && req.url==='/health') return send(200,{status:'ok',mode:'demo'});
     if(req.method==='GET' && req.url==='/v1/products') return send(200,{products});
     if(req.method==='POST' && req.url==='/v1/quotes') {
-      if(!String(req.headers['content-type']||'').toLowerCase().startsWith('application/json')) return send(415,{error:'json required'});
+      if(!/^application\/json(?:[ \t]*;[ \t]*charset[ \t]*=[ \t]*(?:utf-8|"utf-8"))?$/i.test(String(req.headers['content-type']||'').trim())) return send(415,{error:'json required'});
       let bytes=0;const chunks=[];
       try { for await (const chunk of req) {bytes+=chunk.length;if(bytes>16384){send(413,{error:'body too large'});return;}chunks.push(chunk);} return send(200,quote(JSON.parse(Buffer.concat(chunks)).items)); }
       catch {return send(400,{error:'invalid quote request'});}

@@ -14,6 +14,20 @@ test('quote endpoint rejects unsupported JSON-prefix media types', async t => {
   const valid = await send('application/json; charset=utf-8');
   assert.equal(valid.status, 200);
   await valid.json();
-  const invalid = await send('application/jsonx');
-  assert.equal(invalid.status, 415, 'unsupported media type must not be accepted');
+  for (const type of ['application/json', 'Application/JSON; charset="UTF-8"']) {
+    const response = await send(type);
+    assert.equal(response.status, 200, type);
+    await response.json();
+  }
+  for (const type of ['application/jsonx', 'text/plain', 'application/json;', 'application/json; charset=latin1', 'application/json; charset=utf-8; charset=utf-8']) {
+    const response = await send(type);
+    assert.equal(response.status, 415, type);
+    await response.json();
+  }
+  const oversized = await fetch(url, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ padding: 'x'.repeat(16384) })
+  });
+  assert.equal(oversized.status, 413);
+  await oversized.json();
 });
